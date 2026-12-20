@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -20,26 +21,28 @@ img {
 }
 
 main {
-
     width: 90%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    /* height: auto;background-color: green; */
 }
 
 #box {
     width: 100%;
-    /* background-color: aqua; */
     display: flex;
     column-gap: 11px;
+    align-items: stretch;
+}
+
+.left {
+    flex: 1;
+    min-width: 0;
 }
 
 .parent {
-    width: 500px;
-    height: 500px;
-    /* background-color: red; */
+    width: 100%;
+    aspect-ratio: 1 / 1;
     display: flex;
     flex-direction: column;
     row-gap: 5px;
@@ -47,30 +50,78 @@ main {
 
 .row {
     width: 100%;
-    height: 50%;
-    background-color: black;
+    flex: 1;
     display: flex;
     flex-direction: row;
     column-gap: 5px;
+    min-height: 0;
 }
 
-.child-top {
-    width: 50%;
-    background-color: rgb(235, 172, 172);
-}
-
+.child-top,
 .child-buttom {
     width: 50%;
-    background-color: rgb(237, 164, 164);
-
+    min-width: 0;
+    overflow: hidden;
 }
 
 .right {
-    /* background-color: orange; */
+    flex: 1;
+    min-width: 0;
     color: black;
     border: 1px solid #ccc;
     padding: 17px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+/* Tablets */
+@media screen and (max-width: 768px) {
+    main {
+        width: 95%;
+    }
+
+    #box {
+        gap: 15px;
+    }
+
+    .right {
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+/* Phones */
+@media screen and (max-width: 600px) {
+    body {
+        min-height: 100vh;
+    }
+
+    main {
+        width: 100%;
+        padding: 15px;
+        justify-content: flex-start;
+    }
+
+    #box {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .left {
+        width: 100%;
+    }
+
+    .parent {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .right {
+        width: 100%;
+        padding: 15px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
 }
